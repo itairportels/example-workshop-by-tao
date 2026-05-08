@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เต๋า — ราชาเปตอง</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #f5c518;
+      --gold2: #e6a800;
+      --dark: #0d0d1a;
+      --blue: #1a1a3e;
+      --ball: #c0392b;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(1px 1px at 20% 30%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 10%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 70%, #fff 0%, transparent 100%),
+        radial-gradient(2px 2px at 10% 80%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 60%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 90%, rgba(255,255,255,0.5) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: min(700px, 95vw);
+      text-align: center;
+      padding: 40px 24px 60px;
+    }
+
+    /* Crown */
+    .crown {
+      font-size: 5rem;
+      animation: bounce 1.6s ease-in-out infinite;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--gold2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 36px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Petanque arena */
+    .arena {
+      position: relative;
+      height: 140px;
+      margin: 0 auto 40px;
+      max-width: 420px;
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 28px;
+      background: linear-gradient(180deg, #8B6914 0%, #5a3e0a 100%);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .ball {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      bottom: 24px;
+      background: radial-gradient(circle at 35% 35%, #e74c3c, #7b241c);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 -3px 6px rgba(0,0,0,0.3);
+    }
+
+    .cochonnet {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      bottom: 26px;
+      background: radial-gradient(circle at 35% 35%, #f7dc6f, #b7950b);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* positions */
+    .ball.b1 { left: 14%;  animation: rollIn 1s ease-out 0.1s both; }
+    .ball.b2 { left: 30%;  animation: rollIn 1s ease-out 0.3s both; }
+    .ball.b3 { left: 20%;  animation: rollIn 1s ease-out 0.5s both; transform: scale(0.85); }
+    .cochonnet { right: 22%; }
+
+    @keyframes rollIn {
+      from { left: -60px; opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Stat cards */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 24px 16px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .card .icon { font-size: 3rem; display: block; margin-bottom: 8px; }
+
+    .card.win  { border-color: rgba(245,197,24,0.4); background: rgba(245,197,24,0.08); }
+    .card.lose { border-color: rgba(200,200,200,0.15); }
+
+    .card .label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card.win  .label { color: var(--gold); }
+    .card.lose .label { color: #aaa; }
+
+    .card .desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.4;
+    }
+
+    /* Quote */
+    .quote {
+      background: linear-gradient(135deg, rgba(245,197,24,0.12), rgba(245,197,24,0.04));
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      text-align: left;
+      font-size: clamp(1rem, 3vw, 1.15rem);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* Medal row */
+    .medals {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .medal {
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: fadeUp 0.5s ease-out both;
+    }
+
+    .medal:nth-child(1) { animation-delay: 0.1s; }
+    .medal:nth-child(2) { animation-delay: 0.25s; }
+    .medal:nth-child(3) { animation-delay: 0.4s; }
+    .medal:nth-child(4) { animation-delay: 0.55s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .footer {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <span class="crown">👑</span>
+    <h1 class="hero-title">เต๋า</h1>
+    <p class="hero-subtitle">ราชาแห่งสนามเปตอง</p>
+
+    <!-- Mini petanque arena -->
+    <div class="arena">
+      <div class="ball b1"></div>
+      <div class="ball b2"></div>
+      <div class="ball b3"></div>
+      <div class="cochonnet"></div>
+      <div class="ground"></div>
+    </div>
+
+    <!-- Win / Lose cards -->
+    <div class="cards">
+      <div class="card win">
+        <span class="icon">🎯</span>
+        <div class="label">เปตอง — เทพ</div>
+        <div class="desc">โยนแม่น ชนแรง<br/>ไม่มีใครสู้ได้</div>
+      </div>
+      <div class="card lose">
+        <span class="icon">🏸</span>
+        <div class="label">แบดมินตัน — …</div>
+        <div class="desc">ตีขนไก่ไม่ค่อยเข้า<br/>แต่ก็ยังน่ารักนะ 😅</div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote">
+      "เต๋าอาจตีแบดไม่เก่ง แต่ถ้าเป็นเปตอง — โยนลูกเดียว<br/>
+      ทุกคนในสนามก็ได้แต่มองด้วยความอิจฉาแล้ว"
+    </div>
+
+    <!-- Medals -->
+    <div class="medals">
+      <div class="medal">🥇 โยนแม่นที่สุดในวง</div>
+      <div class="medal">💪 แขนแกร่งระดับตำนาน</div>
+      <div class="medal">🧠 อ่านเกมเปตองเก่งมาก</div>
+      <div class="medal">😂 ตีแบดต้องฝึกเพิ่มหน่อย</div>
+    </div>
+
+    <p class="footer">Made with ❤️ for เต๋า — the Pétanque Legend</p>
+  </div>
+</body>
+</html>
